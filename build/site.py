@@ -394,7 +394,6 @@ def doors_page():
       <span class="clay-rule"></span>
       <p class="lede">{len(DOORS)} painted MDF profiles, from classic Shaker to tight V-grooves. Routed with diamond tooling on a dense, moisture-resistant core and finished in polyurethane you can repair.</p>
       <div class="hero-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">Enquire about doors</a>
         <a class="btn btn-ghost" href="#range">See the profiles</a>
       </div>
     </div>
