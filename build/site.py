@@ -207,8 +207,8 @@ def home():
       <span class="clay-rule"></span>
       <p class="lede">Decorative surfaces for kitchens, cabinetry and interiors. Chosen for colour, texture and the way they actually live in a home.</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-clay js-sample">Order a sample</button>
         <a class="btn btn-ghost" href="{r}solid-surfaces/index.html">Explore surfaces</a>
+        <button type="button" class="btn btn-clay js-sample">Order a sample</button>
       </div>
     </div>
     <div class="hero-media">
