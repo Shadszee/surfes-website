@@ -197,7 +197,7 @@ def home():
              ('sun', 'UV-stable outdoor range', 'Holds its colour outside'),
              ('local', 'Made in Australia', 'By Craftmark')]
     out = head('SURFES | Surfaces worth choosing once',
-               'Silica-free decorative surfaces for kitchens, cabinetry and interiors. Chosen for colour, texture and the way they actually live in a home. Made in Australia.',
+               'Silica-free decorative surfaces for kitchens, cabinetry and interiors. Chosen for their colour, texture and the way they feel in a home. Made in Australia.',
                r, 'craftmark-surfaces-kitchen-bathroom.webp')
     out += header(r)
     out += f'''<section class="hero">
@@ -205,7 +205,7 @@ def home():
     <div class="hero-copy">
       <h1>Surfaces worth<br>choosing once.</h1>
       <span class="clay-rule"></span>
-      <p class="lede">Decorative surfaces for kitchens, cabinetry and interiors. Chosen for colour, texture and the way they actually live in a home.</p>
+      <p class="lede">Decorative surfaces for kitchens, cabinetry and interiors. Chosen for their colour, texture and the way they feel in a home.</p>
       <div class="hero-actions">
         <a class="btn btn-ghost" href="{r}solid-surfaces/index.html">Explore surfaces</a>
         <button type="button" class="btn btn-clay js-sample">Order a sample</button>
