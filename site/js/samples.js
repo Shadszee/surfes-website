@@ -132,8 +132,23 @@
     cart.querySelector('.cart-form').hidden = list.length === 0;
   }
 
+  /* ---- product page: add straight to cart ---- */
+  function addDirect(btn) {
+    var k = btn.getAttribute('data-product'), list = load(), label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
+    var note;
+    if (list.indexOf(k) > -1) note = 'Already in cart';
+    else if (list.length >= MAX) note = 'Cart full (max three)';
+    else { list.push(k); save(list); note = 'Added to cart'; openCart(); }
+    btn.textContent = note;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = label; }, 2500);
+  }
+
   /* ---- wiring ---- */
   document.addEventListener('click', function (e) {
+    var q = e.target.closest('.js-add');
+    if (q) { e.preventDefault(); closePop(); addDirect(q); return; }
     var t = e.target.closest('.js-sample');
     if (t) { e.preventDefault(); if (anchor === t && !pop.hidden) closePop(); else openPop(t); return; }
     if (e.target.closest('.js-cart')) { e.preventDefault(); closePop(); openCart(); return; }

@@ -327,7 +327,7 @@ def surface_page(s):
         <div><dt>Warranty</dt><dd>10 year product warranty</dd></div>
       </dl>
       <div class="product-actions">
-        <button type="button" class="btn btn-clay js-sample" data-product="s:{s["slug"]}">Order a sample</button>
+        <button type="button" class="btn btn-clay js-add" data-product="s:{s["slug"]}">Add a sample to cart</button>
         <a class="btn btn-ghost" href="{r}contact/index.html">Ask a question</a>
       </div>
       <h2 class="h-small">Colour, movement, texture</h2>
