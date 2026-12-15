@@ -35,7 +35,7 @@
   });
   pop.innerHTML =
     '<button type="button" class="sample-close" aria-label="Close">&times;</button>' +
-    '<p class="sample-intro">To order a sample select a product below and add the sample to your cart. The maximum samples are three.</p>' +
+    '<p class="sample-intro">To order a sample select a product from the drop down menu or click on a swatch below. The maximum samples are three.</p>' +
     '<label class="sample-label" for="sample-select">Product</label>' +
     '<select id="sample-select" class="sample-select">' + opts + '</select>' +
     '<button type="button" class="btn btn-clay sample-add">Add sample to cart</button>' +
