@@ -76,7 +76,8 @@ def header(r, active=''):
       {nav('trade', 'Trade', f'{r}trade-partners/index.html')}
       {nav('about', 'About', f'{r}about/index.html')}
       {nav('news', 'News', f'{r}news/index.html')}
-      <a class="btn btn-sm btn-clay" href="{r}contact/index.html">Order a sample</a>
+      <button type="button" class="btn btn-sm btn-ghost cart-btn js-cart" aria-label="Sample cart">Samples <span class="js-cart-count">0</span></button>
+      <button type="button" class="btn btn-sm btn-clay js-sample">Order a sample</button>
     </nav>
   </div>
 </header>
@@ -93,7 +94,7 @@ def cta(r, title='See it where it will live.',
       <p>{e(body)}</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-clay" href="{r}contact/index.html">Order a sample</a>
+      <button type="button" class="btn btn-clay js-sample">Order a sample</button>
       <a class="btn btn-ghost" href="tel:{PHONE_LINK}">Call {PHONE}</a>
     </div>
   </div>
@@ -116,7 +117,7 @@ def footer(r):
         <li><a href="{r}solid-surfaces/index.html">Solid surfaces</a></li>
         <li><a href="{r}solid-surfaces/index.html">Outdoor surfaces</a></li>
         <li><a href="{r}mdf-routed-doors/index.html">MDF routed doors</a></li>
-        <li><a href="{r}contact/index.html">Order a sample</a></li>
+        <li><a href="#" class="js-sample">Order a sample</a></li>
       </ul>
     </div>
     <div>
@@ -151,6 +152,7 @@ def footer(r):
     <span><a href="https://www.craftmark.com.au/privacy-policy">Privacy policy</a> <a href="https://www.craftmark.com.au/terms-and-conditions">Terms and conditions</a></span>
   </div>
 </footer>
+<script src="{r}js/samples.js"></script>
 </body>
 </html>
 '''
@@ -203,7 +205,7 @@ def home():
       <span class="clay-rule"></span>
       <p class="lede">Decorative surfaces for kitchens, cabinetry and interiors. Chosen for colour, texture and the way they actually live in a home.</p>
       <div class="hero-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">Order a sample</a>
+        <button type="button" class="btn btn-clay js-sample">Order a sample</button>
         <a class="btn btn-ghost" href="{r}solid-surfaces/index.html">Explore surfaces</a>
       </div>
     </div>
@@ -323,7 +325,7 @@ def surface_page(s):
         <div><dt>Warranty</dt><dd>10 year product warranty</dd></div>
       </dl>
       <div class="product-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">Order a sample</a>
+        <button type="button" class="btn btn-clay js-sample" data-product="s:{s["slug"]}">Order a sample</button>
         <a class="btn btn-ghost" href="{r}contact/index.html">Ask a question</a>
       </div>
       <h2 class="h-small">Colour, movement, texture</h2>
@@ -390,7 +392,7 @@ def doors_page():
       <span class="clay-rule"></span>
       <p class="lede">{len(DOORS)} painted MDF profiles, from classic Shaker to tight V-grooves. Routed with diamond tooling on a dense, moisture-resistant core and finished in polyurethane you can repair.</p>
       <div class="hero-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">Order a sample</a>
+        <button type="button" class="btn btn-clay js-sample">Order a sample</button>
         <a class="btn btn-ghost" href="#range">See the profiles</a>
       </div>
     </div>
@@ -492,7 +494,7 @@ def door_page(d):
         <div><dt>Finish</dt><dd>Polyurethane paint, colour-matchable for repairs</dd></div>
       </dl>
       <div class="product-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">Order a sample</a>
+        <button type="button" class="btn btn-clay js-sample" data-product="d:{d["slug"]}">Order a sample</button>
         <a class="btn btn-ghost" href="{r}contact/index.html">Ask a question</a>
       </div>
     </div>
@@ -574,7 +576,7 @@ def surfaces_page():
     <div>
       <p class="lede">Benchtops, vanities and splashbacks made from natural minerals with no silica. Stain resistant, repairable and seamless, with a 10 year product warranty. Four colours have UV stability for outdoor alfresco kitchens.</p>
       <div class="hero-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">Order a sample</a>
+        <button type="button" class="btn btn-clay js-sample">Order a sample</button>
         <a class="btn btn-ghost" href="#why">Why solid surface</a>
       </div>
     </div>
@@ -676,7 +678,16 @@ def write(path, content):
     open(full, 'w', encoding='utf-8').write(content)
 
 
+def write_samples_js():
+    prods = [{'k': 's:' + x['slug'], 'n': x['name'], 'g': 'Solid surfaces', 'i': x['swatch']} for x in SURF] + \
+            [{'k': 'd:' + x['slug'], 'n': x['name'], 'g': 'MDF routed doors', 'i': x['thumb']} for x in DOORS]
+    js = open(os.path.join(ROOT, 'build', 'samples.js'), encoding='utf-8').read()
+    js = js.replace('/*PRODUCTS*/[]', json.dumps(prods, ensure_ascii=False)).replace('/*EMAIL*/""', json.dumps(EMAIL))
+    write('js/samples.js', js)
+
+
 if __name__ == '__main__':
+    write_samples_js()
     write('index.html', home())
     for s in SURF:
         write(f'solid-surfaces/{s["slug"]}/index.html', surface_page(s))

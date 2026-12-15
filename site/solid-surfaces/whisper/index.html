@@ -25,7 +25,8 @@
       <a href="../../trade-partners/">Trade</a>
       <a href="../../about/">About</a>
       <a href="../../news/">News</a>
-      <a class="btn btn-sm btn-clay" href="../../contact/">Order a sample</a>
+      <button type="button" class="btn btn-sm btn-ghost cart-btn js-cart" aria-label="Sample cart">Samples <span class="js-cart-count">0</span></button>
+      <button type="button" class="btn btn-sm btn-clay js-sample">Order a sample</button>
     </nav>
   </div>
 </header>
@@ -48,7 +49,7 @@
         <div><dt>Warranty</dt><dd>10 year product warranty</dd></div>
       </dl>
       <div class="product-actions">
-        <a class="btn btn-clay" href="../../contact/">Order a sample</a>
+        <button type="button" class="btn btn-clay js-sample" data-product="s:whisper">Order a sample</button>
         <a class="btn btn-ghost" href="../../contact/">Ask a question</a>
       </div>
       <h2 class="h-small">Colour, movement, texture</h2>
@@ -100,7 +101,7 @@ document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('clic
       <p>Order a sample and see it where it is actually going to live.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-clay" href="../../contact/">Order a sample</a>
+      <button type="button" class="btn btn-clay js-sample">Order a sample</button>
       <a class="btn btn-ghost" href="tel:+61245879261">Call (02) 4587 9261</a>
     </div>
   </div>
@@ -119,7 +120,7 @@ document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('clic
         <li><a href="../../solid-surfaces/">Solid surfaces</a></li>
         <li><a href="../../solid-surfaces/">Outdoor surfaces</a></li>
         <li><a href="../../mdf-routed-doors/">MDF routed doors</a></li>
-        <li><a href="../../contact/">Order a sample</a></li>
+        <li><a href="#" class="js-sample">Order a sample</a></li>
       </ul>
     </div>
     <div>
@@ -154,5 +155,6 @@ document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('clic
     <span><a href="https://www.craftmark.com.au/privacy-policy">Privacy policy</a> <a href="https://www.craftmark.com.au/terms-and-conditions">Terms and conditions</a></span>
   </div>
 </footer>
+<script src="../../js/samples.js"></script>
 </body>
 </html>
