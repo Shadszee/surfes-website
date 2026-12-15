@@ -86,7 +86,9 @@ def header(r, active=''):
 
 
 def cta(r, title='See it where it will live.',
-        body='Order a sample and look at it in your own light, morning and evening, beside your cabinetry. Then decide.'):
+        body='Order a sample and look at it in your own light, morning and evening, beside your cabinetry. Then decide.', doors=False):
+    action = (f'<a class="btn btn-clay" href="{r}contact/index.html">Enquire about doors</a>' if doors
+              else '<button type="button" class="btn btn-clay js-sample">Order a sample</button>')
     return f'''<section class="cta-band" style="background-image:url('{r}images/surfes-stone-block.webp')">
   <div class="wrap cta-inner">
     <div>
@@ -94,7 +96,7 @@ def cta(r, title='See it where it will live.',
       <p>{e(body)}</p>
     </div>
     <div class="cta-actions">
-      <button type="button" class="btn btn-clay js-sample">Order a sample</button>
+      {action}
       <a class="btn btn-ghost" href="tel:{PHONE_LINK}">Call {PHONE}</a>
     </div>
   </div>
@@ -392,7 +394,7 @@ def doors_page():
       <span class="clay-rule"></span>
       <p class="lede">{len(DOORS)} painted MDF profiles, from classic Shaker to tight V-grooves. Routed with diamond tooling on a dense, moisture-resistant core and finished in polyurethane you can repair.</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-clay js-sample">Order a sample</button>
+        <a class="btn btn-clay" href="{r}contact/index.html">Enquire about doors</a>
         <a class="btn btn-ghost" href="#range">See the profiles</a>
       </div>
     </div>
@@ -454,7 +456,7 @@ b.forEach(function(y){{y.classList.toggle('is-active',y===x)}});
 c.forEach(function(k){{k.hidden=!(f==='all'||k.dataset.style===f)}});}})}});}})();
 </script>
 '''
-    out += cta(r, 'See the profile up close.', 'Order a door sample and hold it against your benchtop and handles before you commit.')
+    out += cta(r, 'Find the right profile.', 'Tell us about your project and we will help you choose a door to suit your benchtop and handles.', doors=True)
     out += footer(r)
     return out
 
@@ -494,8 +496,8 @@ def door_page(d):
         <div><dt>Finish</dt><dd>Polyurethane paint, colour-matchable for repairs</dd></div>
       </dl>
       <div class="product-actions">
-        <button type="button" class="btn btn-clay js-sample" data-product="d:{d["slug"]}">Order a sample</button>
-        <a class="btn btn-ghost" href="{r}contact/index.html">Ask a question</a>
+        <a class="btn btn-clay" href="{r}contact/index.html">Enquire about this door</a>
+        <a class="btn btn-ghost" href="tel:{PHONE_LINK}">Call {PHONE}</a>
       </div>
     </div>
   </div>
@@ -535,7 +537,7 @@ document.querySelectorAll('.thumb').forEach(function(b){{b.addEventListener('cli
 }})}});
 </script>
 '''
-    out += cta(r, 'Same door. Different light.', 'Order a sample and see it beside your benchtop, where it is actually going to live.')
+    out += cta(r, 'Pair it with a benchtop.', 'Door samples are not available, but you can order up to three benchtop samples to see the colours together.')
     out += footer(r)
     return out
 
@@ -679,8 +681,7 @@ def write(path, content):
 
 
 def write_samples_js():
-    prods = [{'k': 's:' + x['slug'], 'n': x['name'], 'g': 'Solid surfaces', 'i': x['swatch']} for x in SURF] + \
-            [{'k': 'd:' + x['slug'], 'n': x['name'], 'g': 'MDF routed doors', 'i': x['thumb']} for x in DOORS]
+    prods = [{'k': 's:' + x['slug'], 'n': x['name'], 'g': 'Solid surfaces', 'i': x['swatch']} for x in SURF]
     js = open(os.path.join(ROOT, 'build', 'samples.js'), encoding='utf-8').read()
     js = js.replace('/*PRODUCTS*/[]', json.dumps(prods, ensure_ascii=False)).replace('/*EMAIL*/""', json.dumps(EMAIL))
     write('js/samples.js', js)
