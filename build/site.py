@@ -496,7 +496,7 @@ def door_page(d):
         <div><dt>Finish</dt><dd>Polyurethane paint, colour-matchable for repairs</dd></div>
       </dl>
       <div class="product-actions">
-        <a class="btn btn-clay" href="{r}contact/index.html">FAQs</a>
+        <a class="btn btn-sm" href="{r}contact/index.html">FAQs</a>
       </div>
     </div>
   </div>
